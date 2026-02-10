@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshWave Laundry Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Bubbles Background */
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: rise 15s infinite ease-in;
+        }
+
+        .bubble:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 10%;
+            animation-duration: 12s;
+            animation-delay: 0s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            left: 20%;
+            animation-duration: 14s;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 30px;
+            height: 30px;
+            left: 35%;
+            animation-duration: 10s;
+            animation-delay: 4s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 50px;
+            height: 50px;
+            left: 50%;
+            animation-duration: 16s;
+            animation-delay: 0s;
+        }
+
+        .bubble:nth-child(5) {
+            width: 45px;
+            height: 45px;
+            left: 65%;
+            animation-duration: 13s;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(6) {
+            width: 35px;
+            height: 35px;
+            left: 75%;
+            animation-duration: 11s;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(7) {
+            width: 55px;
+            height: 55px;
+            left: 85%;
+            animation-duration: 15s;
+            animation-delay: 5s;
+        }
+
+        .bubble:nth-child(8) {
+            width: 25px;
+            height: 25px;
+            left: 5%;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(100px);
+            }
+            100% {
+                bottom: 110%;
+                transform: translateX(-100px);
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .header-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-text h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header-text p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Login/Register Screen */
+        .auth-form {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            width: auto;
+            padding: 10px 20px;
+            float: right;
+            margin-bottom: 20px;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .toggle-auth a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toggle-auth a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dashboard */
+        .user-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info h3 {
+            color: #1e3c72;
+            font-size: 20px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #666;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-tab.active {
+            color: #2a5298;
+            border-bottom-color: #2a5298;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Orders List */
+        .orders-list {
+            margin-top: 20px;
+        }
+
+        .order-card {
+            background: #f8f9fa;
+            border-left: 4px solid #2a5298;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateX(5px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: #2a5298;
+            font-size: 18px;
+        }
+
+        .status-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-ready {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-completed {
+            background: #dfe6e9;
+            color: #2d3436;
+        }
+
+        .order-details {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .order-details strong {
+            color: #333;
+        }
+
+        /* Price Highlight Box */
+        .price-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 8px;
+            border: 2px solid #4caf50;
+        }
+
+        .price-box h4 {
+            margin-bottom: 10px;
+            color: #1b5e20;
+            font-size: 18px;
+        }
+
+        .price-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2e7d32;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .price-note {
+            text-align: center;
+            color: #558b2f;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Customer List */
+        .customer-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 2px solid #e3f2fd;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .customer-card:hover {
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .customer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e3f2fd;
+        }
+
+        .customer-name {
+            font-weight: 700;
+            color: #1e3c72;
+            font-size: 18px;
+        }
+
+        .customer-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #2a5298;
+            color: white;
+        }
+
+        .customer-details {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Admin Controls */
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+            margin: 0;
+        }
+
+        .btn-edit {
+            background: #2a5298;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-price {
+            background: #ffc107;
+            color: #333;
+        }
+
+        /* New Order Form */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-text {
+                text-align: center;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .alert {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2a5298;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .info-box p {
+            margin: 5px 0;
+            color: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Bubbles -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8IS0tIEJhY2tncm91bmQgQ2lyY2xlIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iOTAiIGZpbGw9IiMxZTNjNzIiLz4KICAKICA8IS0tIFdhc2hpbmcgTWFjaGluZSBCb2R5IC0tPgogIDxyZWN0IHg9IjQwIiB5PSI1MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIAogIDwhLS0gV2FzaGluZyBNYWNoaW5lIERvb3IgLS0+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI0MCIgZmlsbD0iIzJhNTI5OCIgb3BhY2l0eT0iMC4zIi8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSIzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmE1Mjk4IiBzdHJva2Utd2lkdGg9IjMiLz4KICAKICA8IS0tIEJ1YmJsZXMgLS0+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI3MCIgcj0iOCIgZmlsbD0iI2FkZDhlNiIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iMTQwIiBjeT0iODAiIHI9IjYiIGZpbGw9IiNhZGQ4ZTYiIG9wYWNpdHk9IjAuNyIvPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iMTMwIiByPSI3IiBmaWxsPSIjYWRkOGU2IiBvcGFjaXR5PSIwLjciLz4KICAKICA8IS0tIFdhdGVyIFdhdmUgLS0+CiAgPHBhdGggZD0iTSA1MCAxNTAgUSA3MCAxNDAgOTAgMTUwIFQgMTMwIDE1MCBUIDE1MCAxNTAgTCAxNTAgMTgwIEwgNTAgMTgwIFoiIGZpbGw9IiMzNDk4ZGIiIG9wYWNpdHk9IjAuNiIvPgo8L3N2Zz4=" alt="FreshWave Laundry Logo">
+            </div>
+            <div class="header-text">
+                <h1>FreshWave Laundry</h1>
+                <p>Clean clothes, happy customers</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Login Screen -->
+            <div id="loginScreen" class="screen active">
+                <div class="auth-form">
+                    <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Login</h2>
+                    
+                    <div id="loginError" style="display: none;" class="alert alert-error"></div>
+                    <div id="loginSuccess" style="display: none;" class="alert alert-success"></div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>User Type</label>
+                            <select id="loginUserType" required>
+                                <option value="user">Customer</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="loginUsername" required placeholder="Enter your username">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+
+                    <div class="toggle-auth">
+                        Don't have an account? <a href="#" onclick="showRegisterScreen(); return false;">Register here</a>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; font-size: 13px;">
+                        <strong>Demo Admin Account:</strong><br>
+                        Username: <code>admin</code>, Password: <code>admin123</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Screen -->
+            <div id="registerScreen" class="screen">
+                <div class="auth-form">
+                    <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Create Account</h2>
+                    
+                    <div id="registerError" style="display: none;" class="alert alert-error"></div>
+
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="regFullName" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="regUsername" required placeholder="Choose a username">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" required placeholder="Choose a password" minlength="6">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="regPhone" required placeholder="09XXXXXXXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea id="regAddress" required rows="3" placeholder="Enter your complete address"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+
+                    <div class="toggle-auth">
+                        Already have an account? <a href="#" onclick="showLoginScreen(); return false;">Login here</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Dashboard -->
+            <div id="userDashboard" class="screen">
+                <div class="user-info">
+                    <div>
+                        <h3>Welcome, <span id="userDisplayName"></span>!</h3>
+                        <p style="color: #1e3c72; margin-top: 5px;">Track your laundry orders</p>
+                    </div>
+                    <button onclick="logout()" class="btn btn-logout">Logout</button>
+                </div>
+
+                <button onclick="showNewOrderModal()" class="btn btn-primary">📝 Place New Order</button>
+
+                <div class="orders-list" id="userOrdersList">
+                    <!-- Orders will be populated here -->
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="screen">
+                <div class="user-info">
+                    <div>
+                        <h3>Admin Dashboard</h3>
+                        <p style="color: #1e3c72; margin-top: 5px;">Manage orders and customers</p>
+                    </div>
+                    <button onclick="logout()" class="btn btn-logout">Logout</button>
+                </div>
+
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="showAdminTab('orders')">📦 Orders</button>
+                    <button class="nav-tab" onclick="showAdminTab('customers')">👥 Customers</button>
+                </div>
+
+                <div id="ordersTab" class="tab-content active">
+                    <div class="orders-list" id="adminOrdersList">
+                        <!-- Orders will be populated here -->
+                    </div>
+                </div>
+
+                <div id="customersTab" class="tab-content">
+                    <div id="customersList">
+                        <!-- Customers will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Order Modal (Customer) -->
+    <div id="newOrderModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-header">Place New Order</h2>
+            <form id="newOrderForm">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="serviceType" required>
+                        <option value="">Select service...</option>
+                        <option value="Wash & Fold">Wash & Fold</option>
+                        <option value="Wash & Iron">Wash & Iron</option>
+                        <option value="Dry Clean">Dry Clean</option>
+                        <option value="Iron Only">Iron Only</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Special Instructions</label>
+                    <textarea id="instructions" rows="3" placeholder="Any special requests..."></textarea>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>📌 Note:</strong> Weight and price will be determined by our staff once we receive your laundry. Payment can be made at the shop.</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Submit Order</button>
+                    <button type="button" onclick="closeNewOrderModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Set Price Modal (Admin) -->
+    <div id="setPriceModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-header">Set Weight & Price</h2>
+            <form id="setPriceForm">
+                <input type="hidden" id="priceOrderId">
+                
+                <div class="info-box">
+                    <p><strong>Order ID:</strong> <span id="priceOrderIdDisplay"></span></p>
+                    <p><strong>Customer:</strong> <span id="priceCustomerName"></span></p>
+                    <p><strong>Service:</strong> <span id="priceServiceType"></span></p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="orderWeight" min="0.1" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₱)</label>
+                        <input type="number" id="orderPrice" min="0" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Admin Notes</label>
+                    <textarea id="priceNotes" rows="2" placeholder="Add any notes..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Set Price</button>
+                    <button type="button" onclick="closeSetPriceModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Order Status Modal (Admin) -->
+    <div id="editOrderModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-header">Update Order Status</h2>
+            <form id="editOrderForm">
+                <input type="hidden" id="editOrderId">
+                
+                <div class="form-group">
+                    <label>Order Status</label>
+                    <select id="editStatus" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Ready to Claim">Ready to Claim</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Admin Notes</label>
+                    <textarea id="editNotes" rows="3" placeholder="Add notes about the order..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                    <button type="button" onclick="closeEditOrderModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Database simulation with localStorage
+        const DB = {
+            getUsers: function() {
+                const defaultUsers = [
+                    { username: 'admin', password: 'admin123', type: 'admin', displayName: 'Admin User' }
+                ];
+                const saved = localStorage.getItem('laundryUsers');
+                return saved ? JSON.parse(saved) : defaultUsers;
+            },
+            saveUsers: function(users) {
+                localStorage.setItem('laundryUsers', JSON.stringify(users));
+            },
+            addUser: function(user) {
+                const users = this.getUsers();
+                users.push(user);
+                this.saveUsers(users);
+            },
+            userExists: function(username) {
+                const users = this.getUsers();
+                return users.some(u => u.username === username);
+            },
+            getOrders: function() {
+                return JSON.parse(localStorage.getItem('laundryOrders') || '[]');
+            },
+            saveOrders: function(orders) {
+                localStorage.setItem('laundryOrders', JSON.stringify(orders));
+            },
+            addOrder: function(order) {
+                const orders = this.getOrders();
+                order.id = 'ORD-' + Date.now();
+                order.createdAt = new Date().toISOString();
+                order.status = 'Pending';
+                order.notes = '';
+                order.weight = null;
+                order.price = null;
+                orders.push(order);
+                this.saveOrders(orders);
+                return order;
+            },
+            updateOrder: function(orderId, updates) {
+                const orders = this.getOrders();
+                const index = orders.findIndex(o => o.id === orderId);
+                if (index !== -1) {
+                    orders[index] = { ...orders[index], ...updates, updatedAt: new Date().toISOString() };
+                    this.saveOrders(orders);
+                    return orders[index];
+                }
+                return null;
+            },
+            deleteOrder: function(orderId) {
+                const orders = this.getOrders();
+                const filtered = orders.filter(o => o.id !== orderId);
+                this.saveOrders(filtered);
+            }
+        };
+
+        let currentUser = null;
+
+        // Show/Hide screens
+        function showLoginScreen() {
+            document.getElementById('registerScreen').classList.remove('active');
+            document.getElementById('loginScreen').classList.add('active');
+            document.getElementById('registerError').style.display = 'none';
+            document.getElementById('registerForm').reset();
+        }
+
+        function showRegisterScreen() {
+            document.getElementById('loginScreen').classList.remove('active');
+            document.getElementById('registerScreen').classList.add('active');
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('loginSuccess').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        }
+
+        // Register handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const fullName = document.getElementById('regFullName').value;
+            const phone = document.getElementById('regPhone').value;
+            const address = document.getElementById('regAddress').value;
+
+            // Check if username already exists
+            if (DB.userExists(username)) {
+                showRegisterError('Username already exists. Please choose another one.');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                username: username,
+                password: password,
+                type: 'user',
+                displayName: fullName,
+                phone: phone,
+                address: address,
+                createdAt: new Date().toISOString()
+            };
+
+            DB.addUser(newUser);
+            
+            // Show success message and redirect to login
+            document.getElementById('registerForm').reset();
+            showLoginScreen();
+            showLoginSuccess('Account created successfully! Please login.');
+        });
+
+        function showRegisterError(message) {
+            const errorDiv = document.getElementById('registerError');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function showLoginSuccess(message) {
+            const successDiv = document.getElementById('loginSuccess');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Login handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const userType = document.getElementById('loginUserType').value;
+
+            const users = DB.getUsers();
+            const user = users.find(u => 
+                u.username === username && 
+                u.password === password && 
+                u.type === userType
+            );
+
+            if (user) {
+                currentUser = user;
+                sessionStorage.setItem('currentUser', JSON.stringify(user));
+                showDashboard();
+            } else {
+                showLoginError('Invalid credentials. Please check username, password, and user type.');
+            }
+        });
+
+        function showLoginError(message) {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.remove('active');
+            document.getElementById('registerScreen').classList.remove('active');
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('loginSuccess').style.display = 'none';
+            
+            if (currentUser.type === 'admin') {
+                document.getElementById('adminDashboard').classList.add('active');
+                showAdminTab('orders');
+            } else {
+                document.getElementById('userDashboard').classList.add('active');
+                document.getElementById('userDisplayName').textContent = currentUser.displayName;
+                loadUserOrders();
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem('currentUser');
+            document.getElementById('userDashboard').classList.remove('active');
+            document.getElementById('adminDashboard').classList.remove('active');
+            document.getElementById('loginScreen').classList.add('active');
+            document.getElementById('loginForm').reset();
+        }
+
+        // Admin tabs
+        function showAdminTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            if (tabName === 'orders') {
+                document.getElementById('ordersTab').classList.add('active');
+                loadAdminOrders();
+            } else if (tabName === 'customers') {
+                document.getElementById('customersTab').classList.add('active');
+                loadCustomersList();
+            }
+        }
+
+        // Load user orders
+        function loadUserOrders() {
+            const orders = DB.getOrders().filter(o => o.username === currentUser.username);
+            const container = document.getElementById('userOrdersList');
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"></path></svg>
+                        <h3>No orders yet</h3>
+                        <p>Place your first laundry order to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orders.map(order => {
+                let priceBox = '';
+                if (order.price && order.weight) {
+                    priceBox = `
+                        <div class="price-box">
+                            <h4>💰 Price Ready</h4>
+                            <div class="price-amount">₱${parseFloat(order.price).toFixed(2)}</div>
+                            <div class="price-note">Weight: ${order.weight} kg | Pay at shop when you claim your laundry</div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">${order.id}</span>
+                            <span class="status-badge status-${order.status.toLowerCase().replace(/ /g, '-')}">${order.status}</span>
+                        </div>
+                        <div class="order-details">
+                            <strong>Service:</strong> ${order.serviceType}<br>
+                            ${order.weight ? `<strong>Weight:</strong> ${order.weight} kg<br>` : ''}
+                            ${order.price ? `<strong>Price:</strong> ₱${parseFloat(order.price).toFixed(2)}<br>` : '<strong>Price:</strong> To be determined<br>'}
+                            <strong>Ordered:</strong> ${new Date(order.createdAt).toLocaleString()}<br>
+                            ${order.instructions ? `<strong>Instructions:</strong> ${order.instructions}<br>` : ''}
+                            ${order.notes ? `<strong>Admin Notes:</strong> ${order.notes}<br>` : ''}
+                            ${order.updatedAt ? `<strong>Last Updated:</strong> ${new Date(order.updatedAt).toLocaleString()}` : ''}
+                        </div>
+                        ${priceBox}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load admin orders
+        function loadAdminOrders() {
+            const orders = DB.getOrders();
+            const container = document.getElementById('adminOrdersList');
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No orders in the system</h3>
+                        <p>Orders will appear here when customers place them.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orders.map(order => {
+                let priceButton = '';
+                if (!order.weight || !order.price) {
+                    priceButton = `<button onclick="showSetPriceModal('${order.id}')" class="btn btn-small btn-price">Set Weight & Price</button>`;
+                }
+
+                return `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">${order.id}</span>
+                            <span class="status-badge status-${order.status.toLowerCase().replace(/ /g, '-')}">${order.status}</span>
+                        </div>
+                        <div class="order-details">
+                            <strong>Customer:</strong> ${order.customerName}<br>
+                            <strong>Phone:</strong> ${order.customerPhone}<br>
+                            <strong>Address:</strong> ${order.customerAddress}<br>
+                            <strong>Service:</strong> ${order.serviceType}<br>
+                            ${order.weight ? `<strong>Weight:</strong> ${order.weight} kg<br>` : '<strong>Weight:</strong> Not set<br>'}
+                            ${order.price ? `<strong>Price:</strong> ₱${parseFloat(order.price).toFixed(2)}<br>` : '<strong>Price:</strong> Not set<br>'}
+                            <strong>Ordered:</strong> ${new Date(order.createdAt).toLocaleString()}<br>
+                            ${order.instructions ? `<strong>Instructions:</strong> ${order.instructions}<br>` : ''}
+                            ${order.notes ? `<strong>Admin Notes:</strong> ${order.notes}<br>` : ''}
+                            ${order.updatedAt ? `<strong>Last Updated:</strong> ${new Date(order.updatedAt).toLocaleString()}` : ''}
+                        </div>
+                        <div class="admin-controls">
+                            ${priceButton}
+                            <button onclick="editOrder('${order.id}')" class="btn btn-small btn-edit">Update Status</button>
+                            <button onclick="deleteOrder('${order.id}')" class="btn btn-small btn-delete">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load customers list
+        function loadCustomersList() {
+            const users = DB.getUsers();
+            const customers = users.filter(u => u.type === 'user');
+            const container = document.getElementById('customersList');
+            
+            if (customers.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No registered customers</h3>
+                        <p>Customer accounts will appear here when they register.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = customers.map((customer, index) => {
+                const customerOrders = DB.getOrders().filter(o => o.username === customer.username);
+                return `
+                    <div class="customer-card">
+                        <div class="customer-header">
+                            <span class="customer-name">${customer.displayName}</span>
+                            <span class="customer-badge">${customerOrders.length} Orders</span>
+                        </div>
+                        <div class="customer-details">
+                            <strong>Username:</strong> ${customer.username}<br>
+                            <strong>Phone:</strong> ${customer.phone}<br>
+                            <strong>Address:</strong> ${customer.address}<br>
+                            <strong>Registered:</strong> ${new Date(customer.createdAt).toLocaleString()}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // New order modal (Customer)
+        function showNewOrderModal() {
+            document.getElementById('newOrderModal').classList.add('active');
+        }
+
+        function closeNewOrderModal() {
+            document.getElementById('newOrderModal').classList.remove('active');
+            document.getElementById('newOrderForm').reset();
+        }
+
+        document.getElementById('newOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const order = {
+                username: currentUser.username,
+                customerName: currentUser.displayName,
+                customerPhone: currentUser.phone,
+                customerAddress: currentUser.address,
+                serviceType: document.getElementById('serviceType').value,
+                instructions: document.getElementById('instructions').value
+            };
+
+            DB.addOrder(order);
+            closeNewOrderModal();
+            loadUserOrders();
+        });
+
+        // Set price modal (Admin)
+        function showSetPriceModal(orderId) {
+            const orders = DB.getOrders();
+            const order = orders.find(o => o.id === orderId);
+            
+            if (order) {
+                document.getElementById('priceOrderId').value = order.id;
+                document.getElementById('priceOrderIdDisplay').textContent = order.id;
+                document.getElementById('priceCustomerName').textContent = order.customerName;
+                document.getElementById('priceServiceType').textContent = order.serviceType;
+                
+                // Reset fields
+                document.getElementById('orderWeight').value = '';
+                document.getElementById('orderPrice').value = '';
+                document.getElementById('priceNotes').value = '';
+                
+                document.getElementById('setPriceModal').classList.add('active');
+            }
+        }
+
+        function closeSetPriceModal() {
+            document.getElementById('setPriceModal').classList.remove('active');
+            document.getElementById('setPriceForm').reset();
+        }
+
+        document.getElementById('setPriceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orderId = document.getElementById('priceOrderId').value;
+
+            const updates = {
+                weight: document.getElementById('orderWeight').value,
+                price: document.getElementById('orderPrice').value,
+                notes: document.getElementById('priceNotes').value,
+                status: 'Ready to Claim'
+            };
+
+            DB.updateOrder(orderId, updates);
+            closeSetPriceModal();
+            loadAdminOrders();
+        });
+
+        // Edit order modal (Admin)
+        function editOrder(orderId) {
+            const orders = DB.getOrders();
+            const order = orders.find(o => o.id === orderId);
+            
+            if (order) {
+                document.getElementById('editOrderId').value = order.id;
+                document.getElementById('editStatus').value = order.status;
+                document.getElementById('editNotes').value = order.notes || '';
+                document.getElementById('editOrderModal').classList.add('active');
+            }
+        }
+
+        function closeEditOrderModal() {
+            document.getElementById('editOrderModal').classList.remove('active');
+            document.getElementById('editOrderForm').reset();
+        }
+
+        document.getElementById('editOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orderId = document.getElementById('editOrderId').value;
+            const updates = {
+                status: document.getElementById('editStatus').value,
+                notes: document.getElementById('editNotes').value
+            };
+
+            DB.updateOrder(orderId, updates);
+            closeEditOrderModal();
+            loadAdminOrders();
+        });
+
+        // Delete order
+        function deleteOrder(orderId) {
+            if (confirm('Are you sure you want to delete this order?')) {
+                DB.deleteOrder(orderId);
+                loadAdminOrders();
+            }
+        }
+
+        // Check for existing session
+        window.addEventListener('load', function() {
+            const savedUser = sessionStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+        });
+    </script>
+</body>
+</html>
